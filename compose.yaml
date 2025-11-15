@@ -1,0 +1,21 @@
+services:
+  ollama:
+    image: "docker.io/ollama/ollama"
+    ports:
+      - "11434:11434"
+    volumes:
+      - /storage/ollama:/root/.ollama
+    entrypoint: ["/usr/bin/bash", "-c", "/bin/ollama serve & sleep 5; ollama pull deepseek-r1:1.5b; wait"]
+
+  oracle:
+    image: "docker.io/iamkunalb/oracle-backend:latest"
+    restart: on-failure
+    entrypoint:
+      [
+        "/bin/sh",
+        "-c",
+        "python3 main.py"
+      ]
+    ports:
+      - "8080:8080"
+

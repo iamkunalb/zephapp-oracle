@@ -1,0 +1,6 @@
+flake8
+py-solc-x
+pytest
+oasis-sapphire-py==0.4.0
+ollama
+httpx
